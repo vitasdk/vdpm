@@ -182,14 +182,14 @@ jobs:
           - host: x86_64-unknown-freebsd
             runner: ubuntu-24.04
             arch: x86_64
-            freebsd_arch_dir: amd64/amd64
+            freebsd_arch_dir: amd64
           - host: aarch64-unknown-freebsd
             runner: ubuntu-24.04-arm
             arch: aarch64
-            freebsd_arch_dir: arm64/aarch64
+            freebsd_arch_dir: arm64
     runs-on: ${{ matrix.runner }}
     env:
-      FREEBSD_RELEASE: 14.3-RELEASE
+      FREEBSD_RELEASE: 14.5-RELEASE
     steps:
       - uses: actions/checkout@v7
       - name: Install cross build dependencies
@@ -207,7 +207,7 @@ jobs:
         run: |
           curl --fail --location --silent --show-error \
             --connect-timeout 20 --retry 5 --retry-all-errors --retry-delay 10 -o base.txz \
-            "https://archive.freebsd.org/old-releases/${{ matrix.freebsd_arch_dir }}/$FREEBSD_RELEASE/base.txz"
+            "https://download.freebsd.org/releases/${{ matrix.freebsd_arch_dir }}/$FREEBSD_RELEASE/base.txz"
           mkdir -p freebsd-sysroot
           # Only headers and libraries; the rest of base.txz goes unused.
           tar -xJf base.txz -C freebsd-sysroot ./usr/include ./usr/lib ./lib
@@ -262,7 +262,7 @@ jobs:
         uses: cross-platform-actions/action@30cde56b87a128507bebea9531205087890ee360 # v1.8.0
         with:
           operating_system: freebsd
-          version: '14.3'
+          version: '14.5'
           architecture: x86-64
       - name: Execute the bundle on real FreeBSD
         shell: cpa.sh {0}
